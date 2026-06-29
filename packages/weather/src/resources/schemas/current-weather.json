@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "weather://schema/current-weather",
+  "title": "CurrentWeather",
+  "description": "Structured response returned by the get_current_weather tool. Describes the most recent observed weather at a single location.",
+  "type": "object",
+  "required": [
+    "location",
+    "temperatureC",
+    "apparentTemperatureC",
+    "humidity",
+    "windSpeedKmh",
+    "windDirectionDeg",
+    "isDay",
+    "condition",
+    "observedAt"
+  ],
+  "properties": {
+    "location": {
+      "description": "The resolved geographic location the weather is reported for.",
+      "$ref": "#/definitions/GeocodedLocation"
+    },
+    "temperatureC": {
+      "type": "number",
+      "description": "Air temperature at 2 m above ground, in degrees Celsius.",
+      "examples": [15.9, -3.2, 28.4]
+    },
+    "apparentTemperatureC": {
+      "type": "number",
+      "description": "Feels-like temperature in degrees Celsius, combining temperature, humidity, and wind. Differs from temperatureC when wind chill or humidity affects perception.",
+      "examples": [14.4]
+    },
+    "humidity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Relative humidity at 2 m above ground, expressed as a percentage (0–100)."
+    },
+    "windSpeedKmh": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Wind speed at 10 m above ground, in kilometers per hour."
+    },
+    "windDirectionDeg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360,
+      "description": "Compass direction the wind is blowing FROM, in degrees. 0 = North, 90 = East, 180 = South, 270 = West."
+    },
+    "isDay": {
+      "type": "boolean",
+      "description": "True when the sun is above the horizon at the location's local time, false otherwise."
+    },
+    "condition": {
+      "type": "string",
+      "description": "Human-readable weather condition derived from the WMO weather interpretation code. See resource weather://reference/weather-codes for the full mapping.",
+      "examples": ["Clear sky", "Partly cloudy", "Heavy rain", "Thunderstorm"]
+    },
+    "observedAt": {
+      "type": "string",
+      "description": "Timestamp of the observation in ISO 8601 format, expressed in the location's local timezone (no UTC offset suffix).",
+      "examples": ["2026-06-26T09:30"]
+    }
+  },
+  "definitions": {
+    "GeocodedLocation": {
+      "type": "object",
+      "description": "A place resolved from a free-text query via the Open-Meteo geocoding API.",
+      "required": ["name", "country", "latitude", "longitude", "timezone"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Resolved place name as returned by geocoding (may differ slightly from the query string).",
+          "examples": ["San Francisco"]
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name in English.",
+          "examples": ["United States"]
+        },
+        "admin1": {
+          "type": "string",
+          "description": "First-level administrative area (state, province, region). Omitted for places that do not have one.",
+          "examples": ["California"]
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Geographic latitude in decimal degrees (positive = north)."
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Geographic longitude in decimal degrees (positive = east)."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone identifier for the location. All time fields in the response use this timezone.",
+          "examples": ["America/Los_Angeles", "Asia/Tokyo"]
+        }
+      }
+    }
+  }
+}

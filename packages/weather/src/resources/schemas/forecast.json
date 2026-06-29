@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "weather://schema/forecast",
+  "title": "ForecastResult",
+  "description": "Structured response returned by the get_weather_forecast tool. Contains a multi-day daily forecast for a single location.",
+  "type": "object",
+  "required": ["location", "days"],
+  "properties": {
+    "location": {
+      "description": "The resolved geographic location the forecast is reported for.",
+      "$ref": "#/definitions/GeocodedLocation"
+    },
+    "days": {
+      "type": "array",
+      "description": "Forecast entries, one per calendar day, ordered chronologically starting with today (in the location's local timezone). Length matches the requested `days` parameter (1–16).",
+      "items": { "$ref": "#/definitions/DailyForecast" }
+    }
+  },
+  "definitions": {
+    "DailyForecast": {
+      "type": "object",
+      "description": "Aggregated forecast values for one calendar day at the location.",
+      "required": [
+        "date",
+        "condition",
+        "tempMaxC",
+        "tempMinC",
+        "precipitationMm",
+        "precipitationProbability",
+        "windSpeedMaxKmh",
+        "sunrise",
+        "sunset"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Calendar date this entry refers to, ISO 8601 YYYY-MM-DD, in the location's local timezone.",
+          "examples": ["2026-06-26"]
+        },
+        "condition": {
+          "type": "string",
+          "description": "Dominant weather condition for the day, derived from the day's WMO weather code. See resource weather://reference/weather-codes for the full mapping.",
+          "examples": ["Partly cloudy", "Slight rain"]
+        },
+        "tempMaxC": {
+          "type": "number",
+          "description": "Maximum air temperature for the day, in degrees Celsius."
+        },
+        "tempMinC": {
+          "type": "number",
+          "description": "Minimum air temperature for the day, in degrees Celsius."
+        },
+        "precipitationMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total accumulated precipitation for the day, in millimeters. Includes rain, showers, and the liquid equivalent of snow."
+        },
+        "precipitationProbability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Highest probability of precipitation seen at any hour during the day, expressed as a percentage (0–100)."
+        },
+        "windSpeedMaxKmh": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Maximum sustained wind speed at 10 m above ground during the day, in kilometers per hour."
+        },
+        "sunrise": {
+          "type": "string",
+          "description": "Sunrise time in ISO 8601 format, in the location's local timezone.",
+          "examples": ["2026-06-26T05:48"]
+        },
+        "sunset": {
+          "type": "string",
+          "description": "Sunset time in ISO 8601 format, in the location's local timezone.",
+          "examples": ["2026-06-26T20:35"]
+        }
+      }
+    },
+    "GeocodedLocation": {
+      "type": "object",
+      "description": "A place resolved from a free-text query via the Open-Meteo geocoding API.",
+      "required": ["name", "country", "latitude", "longitude", "timezone"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Resolved place name as returned by geocoding."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name in English."
+        },
+        "admin1": {
+          "type": "string",
+          "description": "First-level administrative area (state, province, region). Omitted for places that do not have one."
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Geographic latitude in decimal degrees (positive = north)."
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Geographic longitude in decimal degrees (positive = east)."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone identifier. All time fields in the response use this timezone."
+        }
+      }
+    }
+  }
+}

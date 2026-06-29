@@ -1,0 +1,63 @@
+{
+  "$id": "weather://reference/units",
+  "title": "Units reference",
+  "description": "Units used by every numeric field returned by the weather tools. Field names correspond to keys in the CurrentWeather and ForecastResult schemas.",
+  "fields": {
+    "temperatureC": {
+      "unit": "°C",
+      "description": "Air temperature in degrees Celsius."
+    },
+    "apparentTemperatureC": {
+      "unit": "°C",
+      "description": "Feels-like temperature in degrees Celsius."
+    },
+    "tempMaxC": {
+      "unit": "°C",
+      "description": "Daily maximum air temperature in degrees Celsius."
+    },
+    "tempMinC": {
+      "unit": "°C",
+      "description": "Daily minimum air temperature in degrees Celsius."
+    },
+    "humidity": {
+      "unit": "%",
+      "description": "Relative humidity as a percentage, 0–100."
+    },
+    "precipitationProbability": {
+      "unit": "%",
+      "description": "Probability of precipitation as a percentage, 0–100."
+    },
+    "windSpeedKmh": {
+      "unit": "km/h",
+      "description": "Wind speed in kilometers per hour."
+    },
+    "windSpeedMaxKmh": {
+      "unit": "km/h",
+      "description": "Daily maximum wind speed in kilometers per hour."
+    },
+    "windDirectionDeg": {
+      "unit": "degrees",
+      "description": "Compass direction wind is blowing FROM. 0 = North, 90 = East, 180 = South, 270 = West."
+    },
+    "precipitationMm": {
+      "unit": "mm",
+      "description": "Precipitation accumulation in millimeters (liquid equivalent)."
+    },
+    "observedAt": {
+      "unit": "ISO 8601 datetime, local",
+      "description": "Observation time expressed in the location's local timezone, no UTC offset suffix."
+    },
+    "date": {
+      "unit": "ISO 8601 date",
+      "description": "Calendar date in YYYY-MM-DD, in the location's local timezone."
+    },
+    "sunrise": {
+      "unit": "ISO 8601 datetime, local",
+      "description": "Sunrise time in the location's local timezone."
+    },
+    "sunset": {
+      "unit": "ISO 8601 datetime, local",
+      "description": "Sunset time in the location's local timezone."
+    }
+  }
+}
